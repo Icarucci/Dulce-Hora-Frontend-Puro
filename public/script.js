@@ -1,6 +1,13 @@
 let wifiVisible = false; // estado inicial
 
-async function toggleWifi() {
+// Datos de la WiFi definidos directamente en el frontend
+const wifiData = {
+  ssid: "Dulcehora",
+  password: "Medialuna1"
+  // Si querés cambiarlo, solo editás acá.
+};
+
+function toggleWifi() {
   const wifiBox = document.getElementById("wifiBox");
   const wifiBtn = document.getElementById("wifiBtn");
 
@@ -12,12 +19,9 @@ async function toggleWifi() {
     return;
   }
 
-  // Si está oculto → cargar datos y mostrar
-  const res = await fetch("/api/wifi");
-  const data = await res.json();
-
+  // Mostrar datos sin fetch
   document.getElementById("wifiTexto").innerText =
-    `📶 WiFi: ${data.ssid}\n🔑 Contraseña: ${data.password}`;
+    `📶 WiFi: ${wifiData.ssid}\n🔑 Contraseña: ${wifiData.password}`;
 
   wifiBox.style.display = "block";
   wifiBtn.textContent = "Ocultar WiFi";
